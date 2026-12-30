@@ -1,3 +1,4 @@
+<img src=".github/banner.webp" alt="Stock forecast app" width="100%">
 
 # 📈 Stock Forecast App
 
@@ -19,8 +20,8 @@ This Streamlit app predicts stock prices for selected companies using historical
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/yourusername/stock-forecast-app.git
-   cd stock-forecast-app
+   git clone https://github.com/sakshamXcode/Stock-Prediction.git
+   cd Stock-Prediction
    ```
 
 2. **Set Up Python Environment**
