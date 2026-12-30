@@ -16,6 +16,22 @@ This Streamlit app predicts stock prices for selected companies using historical
 
 ---
 
+## How it works
+
+One stock in, a forecast of up to four years out.
+
+<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Stock forecast works: Pick a stock, then Load the prices, then Show the past, then Learn the rhythm, then Draw the future"></picture></a>
+
+<details><summary>The same steps in words, with the files that do them</summary>
+
+1. **Pick a stock.** And how many years ahead, 1 to 4. <sub>you</sub> [`app.py`](app.py)
+2. **Load the prices.** Yahoo Finance since 2015, kept in a cache. <sub>data</sub> [`app.py`](app.py)
+3. **Show the past.** A chart you can zoom, Plotly. <sub>screen</sub> [`app.py`](app.py)
+4. **Learn the rhythm.** Prophet: trend, week and year. <sub>Model</sub> [`app.py`](app.py)
+5. **Draw the future.** With the range it could fall in. <sub>screen</sub> [`app.py`](app.py) → step 1 (other stock, other years)
+
+</details>
+
 ## 🛠️ Installation
 
 1. **Clone the Repository**
