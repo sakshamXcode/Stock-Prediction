@@ -16,11 +16,19 @@ This Streamlit app predicts stock prices for selected companies using historical
 
 ---
 
+## See it at work
+
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset=".github/film-phone-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset=".github/film-still.webp"><source media="(max-width: 600px)" srcset=".github/film-phone.webp"><img src=".github/film.webp" width="100%" alt="Stock forecast. What: Pick a stock. The app loads every price since 2015 and draws a forecast of up to four years. Why: In a price chart it is hard to tell a rhythm from luck. A model can at least say how unsure it is. How: 1. Pick a stock and how far ahead. Google, Apple, Microsoft or GameStop. One to four years. 2. See what happened so far. Every trading day since 2015, from Yahoo Finance. You can zoom into the chart. 3. See where it could go. Black dots are real prices, the blue line is the forecast. The band says how unsure it is. 4. Look inside the rhythm. The long trend, the days of the week, the seasons. Each has its own line."></picture>
+
+## Who it is for
+
+<picture><source media="(max-width: 600px)" srcset=".github/use-phone.svg"><img src=".github/use.svg" width="100%" alt="Who it is for. Somebody new to time series who wants to see trend, week and year pulled apart. A curious investor who wants to see how wide “unsure” really is. A Python beginner who wants a real app in one file."></picture>
+
 ## How it works
 
 One stock in, a forecast of up to four years out.
 
-<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Stock forecast works: Pick a stock, then Load the prices, then Show the past, then Learn the rhythm, then Draw the future"></picture></a>
+<picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Stock forecast works: Pick a stock, then Load the prices, then Show the past, then Learn the rhythm, then Draw the future. One example, Google, one year ahead: 1. You pick GOOG and one year. 2. Every trading day since January 2015 comes from Yahoo Finance. 3. The past is drawn first, so you can look for yourself. 4. Prophet splits it into trend, week and year. 5. The line goes on for 365 days. The band around it gets wider."></picture>
 
 <details><summary>The same steps in words, with the files that do them</summary>
 
@@ -83,18 +91,16 @@ stock-forecast-app/
 
 ## 📊 Example Output
 
+The film above shows all three in the running app.
+
 ### Raw Data Table
 View the latest historical data for the selected stock.
 
 ### Time Series Plot
 Interactive plot with opening and closing stock prices.
 
-![Time Series Plot](https://via.placeholder.com/800x400?text=Time+Series+Plot)
-
 ### Forecast Plot
 Future stock price predictions using Prophet.
-
-![Forecast Plot](https://via.placeholder.com/800x400?text=Forecast+Plot)
 
 ---
 
