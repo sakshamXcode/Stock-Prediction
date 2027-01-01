@@ -3,6 +3,3 @@ yfinance
 prophet
 plotly
 pandas
-tensorflow
-numpy
-fbprophet

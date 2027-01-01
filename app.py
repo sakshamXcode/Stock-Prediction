@@ -1,10 +1,10 @@
-# pip install streamlit fbprophet yfinance plotly
+# pip install streamlit prophet yfinance plotly
 import streamlit as st
 from datetime import date
 
 import yfinance as yf
-from fbprophet import Prophet
-from fbprophet.plot import plot_plotly
+from prophet import Prophet
+from prophet.plot import plot_plotly
 from plotly import graph_objs as go
 
 START = "2015-01-01"
@@ -19,15 +19,21 @@ n_years = st.slider('Years of prediction:', 1, 4)
 period = n_years * 365
 
 
-@st.cache
+@st.cache_data
 def load_data(ticker):
     data = yf.download(ticker, START, TODAY)
+    if getattr(data.columns, "nlevels", 1) > 1:
+        data.columns = data.columns.get_level_values(0)  # newer yfinance adds the ticker as a second header row
     data.reset_index(inplace=True)
     return data
 
 	
 data_load_state = st.text('Loading data...')
 data = load_data(selected_stock)
+if data.empty:
+    load_data.clear()  # do not remember an empty answer
+    st.error("Yahoo Finance sent no prices. Please try again in a few minutes.")
+    st.stop()
 data_load_state.text('Loading data... done!')
 
 st.subheader('Raw data')
@@ -54,7 +60,7 @@ m = Prophet()
 m.fit(df_train)
 
 # Generate future dates for the prediction
-future = m.make_future_dataframe(df_train, periods=period)
+future = m.make_future_dataframe(periods=period)
 
 # Forecast the future
 forecast = m.predict(future)
